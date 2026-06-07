@@ -13,10 +13,40 @@ enum TabSelections {
     case settings
 }
 
+enum ThemeMode: String, CaseIterable, Identifiable {
+    case system
+    case light
+    case dark
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .system:
+            return "System"
+        case .light:
+            return "Light"
+        case .dark:
+            return "Dark"
+        }
+    }
+
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system:
+            return nil
+        case .light:
+            return .light
+        case .dark:
+            return .dark
+        }
+    }
+}
+
 struct ContentView: View {
     
     @State private var selection: TabSelections = .home
-    @AppStorage("isDarkMode") private var isDarkMode: Bool = false
+    @AppStorage("themeMode") private var themeModeRawValue: String = ThemeMode.system.rawValue
     
     var body: some View {
         TabView(selection: $selection) {
@@ -30,7 +60,11 @@ struct ContentView: View {
                 SettingsView()
             }
         }
-        .preferredColorScheme(isDarkMode ? .dark : .light)
+        .preferredColorScheme(selectedThemeMode.colorScheme)
+    }
+
+    private var selectedThemeMode: ThemeMode {
+        ThemeMode(rawValue: themeModeRawValue) ?? .system
     }
 }
 

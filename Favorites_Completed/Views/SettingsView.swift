@@ -9,7 +9,7 @@ import SwiftUI
 
 struct SettingsView: View {
     
-    @AppStorage("isDarkMode") private var isDarkMode: Bool = false
+    @AppStorage("themeMode") private var themeModeRawValue: String = ThemeMode.system.rawValue
     @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
     @State private var showResetAlert: Bool = false
     
@@ -17,9 +17,12 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section(header : Text("Appearance")) {
-                    Toggle(isOn: $isDarkMode) {
-                        Label("Dark Mode", systemImage: "moon.fill")
+                    Picker("Theme", selection: $themeModeRawValue) {
+                        ForEach(ThemeMode.allCases) { mode in
+                            Text(mode.label).tag(mode.rawValue)
+                        }
                     }
+                    .pickerStyle(.segmented)
                 }
                 Section {
                     Button(role: .destructive) {
@@ -27,6 +30,8 @@ struct SettingsView: View {
                     } label: {
                         Label("Clear All Favorites", systemImage: "trash")
                     }
+                } footer: {
+                    Text("This removes favorites from Cities, Hobbies, and Books.")
                 }
                 .alert("Are you sure you want to clear all favorites?", isPresented: $showResetAlert) {
                     Button("Clear", role: .destructive) {
