@@ -1,11 +1,27 @@
-![alt text](https://github.com/ajariwala1/Favorites_Completed/blob/main/Docs/banner_au.png?raw=true)
-
-
-:white_check_mark: `Complete` <br/>
-:grey_exclamation: `Finished Project`
-
 # Favorites
 
-This is the Favorites application. Browse cities and hobbies in the Home tab. Tap the heart icon to add or remove items from your favorites. 
-Open the Settings tab to switch between light and dark mode or clear all your favorites instantly.
+Favorites is a polished SwiftUI mobile app where users can browse categories, save items they love, and manage preferences with local persistence.
 
+## Features
+
+- Browse multiple categories from Home:
+	- Cities
+	- Hobbies
+	- Books
+- Favorite and unfavorite items from any category.
+- View all saved items in one Favorites tab across Cities, Hobbies, and Books.
+- Remove favorites directly from the Favorites tab with immediate UI updates.
+- Search within each category.
+- Persist favorites using local storage so selections remain after app relaunch.
+- Choose theme mode in Settings (System, Light, Dark) with saved preference.
+- Clear all favorites from Settings with confirmation.
+
+## Category Data Display
+
+- Cities: image card + city name
+- Hobbies: icon + hobby name
+- Books: title + author
+
+## Synchronization Behavior
+
+The app uses a shared observable view model, so favorite changes stay synchronized across Home, Favorites, and Settings instantly.
